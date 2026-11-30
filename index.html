@@ -1,270 +1,350 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sundar Lohar | Senior QA Analyst</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Sundar Lohar, a Senior QA Analyst with experience across mobile, PC, console, and VR games.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Sundar Lohar | Senior QA Analyst</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: #0b1020;
+      --surface: #111a2e;
+      --surface-raised: #16233a;
+      --text: #e5eaf4;
+      --muted: #a7b3c9;
+      --accent: #38bdf8;
+      --accent-contrast: #06121d;
+      --border: rgba(148, 163, 184, .2);
+    }
 
-<style>
-/* ===== BASE ===== */
-body {
-  font-family: Arial, sans-serif;
-  background:#0b1020;
-  color:#e5e7eb;
-  padding:30px;
-  max-width:1100px;
-  margin:auto;
-}
+    [data-bs-theme="light"] {
+      color-scheme: light;
+      --page-bg: #f4f7fb;
+      --surface: #fff;
+      --surface-raised: #eaf1f8;
+      --text: #172033;
+      --muted: #526179;
+      --accent: #0369a1;
+      --accent-contrast: #fff;
+      --border: rgba(51, 65, 85, .18);
+    }
 
-h1,h2,h3 {
-  color:#38bdf8;
-}
+    body {
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      transition: background-color .2s ease, color .2s ease;
+    }
 
-.section {
-  background:#020617;
-  padding:22px;
-  margin-bottom:24px;
-  border-radius:14px;
-}
+    a { color: var(--accent); }
+    a:hover { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
 
-a {
-  color:#22c55e;
-  text-decoration:none;
-}
+    .navbar, .portfolio-card, .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
 
-/* ===== BADGES ===== */
-.badge {
-  display:inline-block;
-  background:#1e293b;
-  padding:6px 12px;
-  border-radius:20px;
-  margin:4px 6px 4px 0;
-  font-size:14px;
-}
+    .navbar {
+      backdrop-filter: blur(12px);
+    }
 
-/* ===== FLEX ===== */
-.flex {
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-}
+    .navbar-brand, h1, h2, h3 { color: var(--text); }
+    .navbar-brand span, .eyebrow { color: var(--accent); }
+    .nav-link { color: var(--muted); }
+    .nav-link:hover, .nav-link:focus { color: var(--text); }
+    .text-secondary, .lead-copy { color: var(--muted) !important; }
 
-.col {
-  flex:1;
-  min-width:280px;
-}
+    .hero {
+      min-height: 64vh;
+      display: flex;
+      align-items: center;
+      padding-block: 5rem;
+    }
 
-/* ===== IMAGES ===== */
-img {
-  width:100%;
-  border-radius:10px;
-  margin-top:10px;
-}
+    .hero-panel {
+      border-radius: 1.5rem;
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      box-shadow: 0 1.5rem 5rem rgba(2, 6, 23, .18);
+    }
 
-/* ===== TOUCHDESIGNER GIF GALLERY ===== */
-.gallery {
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-  gap:16px;
-  margin-top:16px;
-}
+    .eyebrow {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
 
-.gallery-item {
-  background:#020617;
-  border-radius:12px;
-  padding:10px;
-}
+    .section {
+      padding-block: 3.5rem;
+      scroll-margin-top: 5rem;
+    }
 
-.gallery-item img {
-  width:100%;
-  border-radius:10px;
-}
+    .section-heading { margin-bottom: 1.5rem; }
+    .section-heading p { max-width: 46rem; }
 
-.gallery-item p {
-  font-size:13px;
-  opacity:0.75;
-  margin-top:6px;
-  text-align:center;
-}
+    .portfolio-card {
+      height: 100%;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform .18s ease, border-color .18s ease;
+    }
 
-/* ===== MOBILE ===== */
-@media (max-width:600px) {
-  body { padding:16px; }
-}
-</style>
+    .portfolio-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .skill-badge {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      padding: .5rem .75rem;
+    }
+
+    .project-list li { margin-bottom: .55rem; }
+    footer { border-top: 1px solid var(--border); }
+
+    [data-bs-theme="light"] .btn-outline-light {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    [data-bs-theme="light"] .btn-outline-light:hover {
+      background: var(--surface-raised);
+      color: var(--text);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 p-3" href="#main">Skip to content</a>
 
-<!-- ================= HERO ================= -->
-<h1>Sundar Lohar</h1>
-<p><b>Senior QA Analyst | Dev QA | Manual Testing Specialist</b></p>
-<p>
-6+ years of experience in QA testing across Mobile, PC, Console & VR platforms.
-Focused on quality risk analysis, Dev-QA collaboration, and stable releases.
-</p>
+  <nav class="navbar navbar-expand-lg sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Sundar <span>Lohar</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-navigation" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-navigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#creative-work">Creative work</a></li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-sm btn-outline-light" id="theme-toggle" type="button" aria-label="Switch to light theme">Light theme</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-<!-- ================= ABOUT ================= -->
-<div class="section">
-<h2>About Me</h2>
-<p>
-Senior QA Analyst with hands-on experience in manual testing,
-working closely with developers as a Dev-QA bridge.
-</p>
-<p>
-Strong at understanding systems, identifying edge cases,
-validating live/online features, and supporting release milestones.
-</p>
-</div>
+  <main id="main">
+    <header class="hero container" id="home">
+      <div class="hero-panel w-100">
+        <p class="eyebrow mb-3">Senior QA Analyst · Dev QA · Manual Testing</p>
+        <h1 class="display-3 fw-bold">Sundar Lohar</h1>
+        <p class="lead lead-copy mt-3 mb-4">
+          Quality-focused testing across mobile, PC, console, and VR—with a focus on risk analysis,
+          developer collaboration, and stable releases.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-info fw-semibold" href="#expertise">Explore my experience</a>
+          <a class="btn btn-outline-light" href="https://github.com/sundarlohar007" target="_blank" rel="noopener noreferrer">Visit GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="small text-secondary mt-4 mb-0">6+ years in quality assurance</p>
+      </div>
+    </header>
 
-<!-- ================= QA EXPERIENCE ================= -->
-<div class="section">
-<h2>QA & Manual Testing Experience</h2>
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow mb-2">A little about me</p>
+        <h2 class="h1" id="about-title">Quality through collaboration</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <p class="lead-copy">I’m a Senior QA Analyst with hands-on manual testing experience, working closely with developers as a Dev-QA bridge.</p>
+        </div>
+        <div class="col-lg-6">
+          <p class="lead-copy">I enjoy understanding complex systems, finding edge cases, validating live and online features, and helping teams deliver confidently through release milestones.</p>
+        </div>
+      </div>
+    </section>
 
-<div class="flex">
-<div class="col">
-<h3>Testing Expertise</h3>
-<span class="badge">Functional Testing</span>
-<span class="badge">Regression Testing</span>
-<span class="badge">Smoke Testing</span>
-<span class="badge">Compatibility Testing</span>
-<span class="badge">Live Ops Testing</span>
-<span class="badge">Online Services</span>
-<span class="badge">Dev QA Support</span>
+    <section class="section container" id="expertise" aria-labelledby="expertise-title">
+      <div class="section-heading">
+        <p class="eyebrow mb-2">What I bring</p>
+        <h2 class="h1" id="expertise-title">QA expertise &amp; platforms</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <article class="portfolio-card">
+            <h3 class="h4 mb-3">Testing expertise</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill skill-badge">Functional testing</span>
+              <span class="badge rounded-pill skill-badge">Regression testing</span>
+              <span class="badge rounded-pill skill-badge">Smoke testing</span>
+              <span class="badge rounded-pill skill-badge">Compatibility testing</span>
+              <span class="badge rounded-pill skill-badge">Live ops testing</span>
+              <span class="badge rounded-pill skill-badge">Online services</span>
+              <span class="badge rounded-pill skill-badge">Dev QA support</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="portfolio-card">
+            <h3 class="h4 mb-3">Platforms</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill skill-badge">Android</span>
+              <span class="badge rounded-pill skill-badge">iOS</span>
+              <span class="badge rounded-pill skill-badge">PC</span>
+              <span class="badge rounded-pill skill-badge">Xbox Series X|S</span>
+              <span class="badge rounded-pill skill-badge">PS4 / PS5</span>
+              <span class="badge rounded-pill skill-badge">Nintendo Switch</span>
+              <span class="badge rounded-pill skill-badge">Meta Quest 2 (VR)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- QA IMAGE PLACEHOLDER -->
-<img src="PLACEHOLDER_QA_IMAGE.jpg" alt="QA Testing Image">
-</div>
+    <section class="section container" id="tools" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <p class="eyebrow mb-2">My workflow</p>
+        <h2 class="h1" id="tools-title">Tools &amp; technologies</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <article class="portfolio-card">
+            <h3 class="h4 mb-3">QA &amp; debugging</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill skill-badge">Jira</span>
+              <span class="badge rounded-pill skill-badge">TestRail</span>
+              <span class="badge rounded-pill skill-badge">Azure DevOps</span>
+              <span class="badge rounded-pill skill-badge">Confluence</span>
+              <span class="badge rounded-pill skill-badge">ADB</span>
+              <span class="badge rounded-pill skill-badge">scrcpy</span>
+              <span class="badge rounded-pill skill-badge">libimobiledevice</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4">
+          <article class="portfolio-card">
+            <h3 class="h4 mb-3">Programming</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill skill-badge">Python (learning)</span>
+              <span class="badge rounded-pill skill-badge">C++ (basic)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div class="col">
-<h3>Platforms</h3>
-<span class="badge">Android</span>
-<span class="badge">iOS</span>
-<span class="badge">PC</span>
-<span class="badge">Xbox Series X/S</span>
-<span class="badge">PS4 / PS5</span>
-<span class="badge">Nintendo Switch</span>
-<span class="badge">Meta Quest 2 (VR)</span>
+    <section class="section container" id="engineering" aria-labelledby="engineering-title">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <article class="portfolio-card">
+            <p class="eyebrow mb-2">Problem solving</p>
+            <h2 class="h3" id="engineering-title">Internal tools &amp; engineering mindset</h2>
+            <p class="lead-copy mb-0">Contributed to an internal mobile debugging tool that brought Android and iOS log capture into one workflow. The tool improved QA efficiency by reducing setup time and simplifying device handling during testing.</p>
+          </article>
+        </div>
+        <div class="col-lg-4">
+          <aside class="portfolio-card d-flex flex-column justify-content-center">
+            <h3 class="h5">Sanitized public sample</h3>
+            <p class="text-secondary mb-0">A public GitHub sample is available. Add its repository URL here when ready.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-<!-- PLATFORM IMAGE PLACEHOLDER -->
-<img src="PLACEHOLDER_PLATFORM_IMAGE.jpg" alt="Platforms Image">
-</div>
-</div>
-</div>
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="eyebrow mb-2">Selected work</p>
+        <h2 class="h1" id="projects-title">Major projects</h2>
+        <p class="text-secondary mb-0">Selected titles I’ve worked on across mobile, console, PC, and VR.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">The Division Resurgence</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">Might &amp; Magic: Fates</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">Hungry Shark</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">XDefiant</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">Assassin’s Creed: Nexus (VR)</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">UNO &amp; Monopoly</h3></article></div>
+        <div class="col"><article class="portfolio-card"><h3 class="h5 mb-0">Assassin’s Creed: Black Flag</h3></article></div>
+      </div>
+    </section>
 
-<!-- ================= TOOLS ================= -->
-<div class="section">
-<h2>Tools & Technologies</h2>
+    <section class="section container" id="creative-work" aria-labelledby="creative-title">
+      <div class="section-heading">
+        <p class="eyebrow mb-2">Beyond QA</p>
+        <h2 class="h1" id="creative-title">TouchDesigner &amp; visual jockey work</h2>
+        <p class="text-secondary mb-0">Real-time audio-reactive visuals and generative systems created for live performance and experimentation.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        <div class="col"><article class="portfolio-card"><p class="eyebrow">01</p><h3 class="h5">Audio-reactive geometry</h3></article></div>
+        <div class="col"><article class="portfolio-card"><p class="eyebrow">02</p><h3 class="h5">Beat-synced particle system</h3></article></div>
+        <div class="col"><article class="portfolio-card"><p class="eyebrow">03</p><h3 class="h5">Live performance visuals</h3></article></div>
+        <div class="col"><article class="portfolio-card"><p class="eyebrow">04</p><h3 class="h5">Generative abstract visuals</h3></article></div>
+      </div>
+      <p class="small text-secondary mt-3 mb-0">Tools: TouchDesigner · Audio analysis · Real-time rendering</p>
+    </section>
 
-<h3>QA & Debugging</h3>
-<span class="badge">JIRA</span>
-<span class="badge">TestRail</span>
-<span class="badge">Azure DevOps</span>
-<span class="badge">Confluence</span>
-<span class="badge">ADB</span>
-<span class="badge">scrcpy</span>
-<span class="badge">libimobiledevice</span>
+    <section class="section container" id="learning" aria-labelledby="learning-title">
+      <div class="portfolio-card">
+        <p class="eyebrow mb-2">Currently learning</p>
+        <h2 class="h3" id="learning-title">Lighting &amp; automation</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge rounded-pill skill-badge">grandMA3</span>
+          <span class="badge rounded-pill skill-badge">Python automation</span>
+        </div>
+        <p class="text-secondary mb-0">Exploring lighting control, show automation, and Python-based workflows alongside real-time visuals.</p>
+      </div>
+    </section>
 
-<!-- TOOLS IMAGE PLACEHOLDER -->
-<img src="PLACEHOLDER_TOOLS_IMAGE.jpg" alt="Tools Image">
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <div class="portfolio-card d-md-flex justify-content-between align-items-center gap-4">
+        <div>
+          <p class="eyebrow mb-2">Find me online</p>
+          <h2 class="h3 mb-md-0" id="contact-title">Let’s connect</h2>
+        </div>
+        <a class="btn btn-info fw-semibold mt-3 mt-md-0" href="https://github.com/sundarlohar007" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
 
-<h3 style="margin-top:20px;">Programming</h3>
-<span class="badge">Python (Learning)</span>
-<span class="badge">C++ (Basic)</span>
-</div>
+  <footer class="container py-4">
+    <p class="small text-secondary mb-0">© <span id="current-year"></span> Sundar Lohar</p>
+  </footer>
 
-<!-- ================= INTERNAL TOOL ================= -->
-<div class="section">
-<h2>Internal Tools & Engineering Mindset</h2>
-<p>
-Contributed to an internal mobile debugging tool that unified
-Android and iOS log capture into a single workflow.
-</p>
-<p>
-Improved QA efficiency by reducing setup time and simplifying
-device handling during testing.
-</p>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const page = document.documentElement;
 
-<!-- INTERNAL TOOL IMAGE -->
-<img src="PLACEHOLDER_INTERNAL_TOOL_IMAGE.jpg" alt="Internal Tool Image">
+    themeToggle.addEventListener("click", () => {
+      const useLightTheme = page.getAttribute("data-bs-theme") === "dark";
+      page.setAttribute("data-bs-theme", useLightTheme ? "light" : "dark");
+      themeToggle.textContent = useLightTheme ? "Dark theme" : "Light theme";
+      themeToggle.setAttribute("aria-label", `Switch to ${useLightTheme ? "dark" : "light"} theme`);
+    });
 
-<p style="opacity:0.7;">
-Sanitized public sample available on GitHub
-</p>
-</div>
-
-<!-- ================= TOUCHDESIGNER GIF GALLERY ================= -->
-<div class="section">
-<h2>TouchDesigner – Visual Jockey Work</h2>
-
-<p>
-Real-time audio-reactive visuals and generative systems
-created for live performance and experimentation.
-</p>
-
-<div class="gallery">
-
-<div class="gallery-item">
-<img src="PASTE_TD_GIF_1.gif">
-<p>Audio-reactive geometry</p>
-</div>
-
-<div class="gallery-item">
-<img src="PASTE_TD_GIF_2.gif">
-<p>Beat-synced particle system</p>
-</div>
-
-<div class="gallery-item">
-<img src="PASTE_TD_GIF_3.gif">
-<p>Live performance visuals</p>
-</div>
-
-<div class="gallery-item">
-<img src="PASTE_TD_GIF_4.gif">
-<p>Generative abstract visuals</p>
-</div>
-
-</div>
-
-<p style="margin-top:12px; opacity:0.7;">
-Tools: TouchDesigner • Audio Analysis • Real-time Rendering
-</p>
-</div>
-
-<!-- ================= LIGHTING / AUTOMATION ================= -->
-<div class="section">
-<h2>Lighting & Automation (Learning)</h2>
-<span class="badge">grandMA3</span>
-<span class="badge">Python Automation</span>
-
-<p>
-Currently learning lighting control, show automation,
-and Python-based workflows alongside real-time visuals.
-</p>
-
-<img src="PLACEHOLDER_GRANDMA3_IMAGE.jpg" alt="grandMA3 Image">
-</div>
-
-<!-- ================= PROJECTS ================= -->
-<div class="section">
-<h2>Major Projects</h2>
-<ul>
-<li>The Division Resurgence</li>
-<li>Might & Magic: Fates</li>
-<li>Hungry Shark</li>
-<li>XDefiant</li>
-<li>Assassin’s Creed: Nexus (VR)</li>
-<li>UNO & Monopoly</li>
-<li>Assassin’s Creed: Black Flag</li>
-</ul>
-</div>
-
-<!-- ================= LINKS ================= -->
-<div class="section">
-<h2>Links</h2>
-<p><a href="resume.pdf">📄 Download Resume</a></p>
-<p><a href="https://github.com/yourusername">🐙 GitHub</a></p>
-</div>
-
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
